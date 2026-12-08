@@ -1,0 +1,19 @@
+# Direct dependencies for training, inference, and evaluation.
+# Install a matching CUDA-enabled torch/torchvision pair for your system first.
+# mamba-ssm requires a compatible PyTorch/CUDA environment; source builds need nvcc.
+# Versions are unpinned because the repository does not specify a tested environment.
+torch
+torchvision
+mamba-ssm
+einops
+timm
+kornia
+numpy
+Pillow
+opencv-python
+scipy
+scikit-learn
+scikit-image
+tensorboardX
+tqdm
+thop
