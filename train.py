@@ -5,7 +5,7 @@ import numpy as np
 import torch
 import torch.backends.cudnn as cudnn
 from trainer_resize3 import trainer_msrs #change here
-from models.WBFusion14_s_1 import UNet  ##########change model here##########
+from models.model import UNet  ##########change model here##########
 from thop import profile  # new code   
 
 parser = argparse.ArgumentParser()
