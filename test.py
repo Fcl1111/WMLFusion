@@ -7,7 +7,7 @@ import argparse
 import os
 import torch
 import torch.nn as nn
-from models.WBFusion14_s_1 import UNet  ##########change model here##########
+from models.model import UNet  ##########change model here##########
 import numpy as np
 
 
