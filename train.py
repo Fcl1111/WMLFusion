@@ -11,7 +11,7 @@ from thop import profile  # new code
 parser = argparse.ArgumentParser()
 
 parser.add_argument('--model_idx', type=str, default='14_s_1_r')  ##########change here##########
-parser.add_argument('--root_path', type=str, default='/home/ywd/fcl/RoadScene')  ##########change here##########
+parser.add_argument('--root_path', type=str, default='./MSRS')  ##########change here##########
 parser.add_argument('--output', type=str, default='./output')  ##########change here##########
 parser.add_argument('--dataset_name', type=str, default='MSRS', help='train on this dataset')
 parser.add_argument('--epochs', type=int, default=100)  ##########change here##########
@@ -62,22 +62,22 @@ if __name__ == "__main__":
       ffn_scale=2,
       ).cuda()
 
-    net.load_state_dict(torch.load('./output/MSRS_size=128_weight=5_t_model_idx=14_s_1/epoch_100.pth'))
-    # new code
-    ir = torch.randn(1, 1, 480, 640).cuda()
-    vi = torch.randn(1, 1, 480, 640).cuda()
-    flops, params = profile(net, inputs=(ir, vi))
-    print(f"FLOPs: {flops / 1e9} G (十亿次浮点运算)")
-    print(f"Params: {params / 1e6} M (百万个参数)")
-    print(net)
+    # net.load_state_dict(torch.load('./output/MSRS_size=128_weight=5_t_model_idx=14_s_1/epoch_100.pth'))
+    # # new code
+    # ir = torch.randn(1, 1, 480, 640).cuda()
+    # vi = torch.randn(1, 1, 480, 640).cuda()
+    # flops, params = profile(net, inputs=(ir, vi))
+    # print(f"FLOPs: {flops / 1e9} G (十亿次浮点运算)")
+    # print(f"Params: {params / 1e6} M (百万个参数)")
+    # print(net)
     # 生成配置文件
-    # config_file = os.path.join(snapshot_path, 'config.txt')
-    # config_items = []
-    # for key, value in args.__dict__.items():
-    #     config_items.append(f'{key}: {value}\n')
+    config_file = os.path.join(snapshot_path, 'config.txt')
+    config_items = []
+    for key, value in args.__dict__.items():
+        config_items.append(f'{key}: {value}\n')
 
-    # with open(config_file, 'w') as f:
-    #     f.writelines(config_items)
+    with open(config_file, 'w') as f:
+        f.writelines(config_items)
 
-    # trainer = {'MSRS': trainer_msrs}
-    # trainer[dataset_name](args, net, snapshot_path)
+    trainer = {'MSRS': trainer_msrs}
+    trainer[dataset_name](args, net, snapshot_path)
