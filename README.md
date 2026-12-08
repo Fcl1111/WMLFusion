@@ -1,5 +1,5 @@
 # WMLFusion
-
+WMLFusion is a method for mutil-model image fusion.
 ## Reproduction
 ### Datasets
 We use the following datasets. Please organize the files following the directory structure of the MSRS folder under data.
